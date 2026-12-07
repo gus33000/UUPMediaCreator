@@ -6,7 +6,7 @@ if [[ ! -d /data/data/com.termux/files/usr ]] && [[ -z "${TERMUX_VERSION:-}" ]];
   printf '[aviso] Script preparado para Termux; funciona tambien en Linux con git instalado.\n' >&2
 fi
 # ESPEJO ESTANDAR
-# GitLab CI -> GitHub: empuja ramas y etiquetas a GitHub.
+# GitLab -> GitHub: empuja ramas y etiquetas a GitHub.
 set -euo pipefail
 
 : "${GH_TOKEN:?Define GH_TOKEN (variable CI/CD en GitLab)}"
@@ -32,5 +32,5 @@ done < <(git for-each-ref --format='%(refname)' refs/remotes/origin/)
 
 (( ${#refspecs[@]} > 0 )) || { printf '[error] no se encontraron ramas en origin\n' >&2; exit 1; }
 
-git -c credential.helper= push --force --prune "${REMOTE_NAME}}" "${refspecs[@]}" 'refs/tags/*:refs/tags/*'
+git -c credential.helper= push --force --prune "${REMOTE_NAME}" "${refspecs[@]}" 'refs/tags/*:refs/tags/*'
 printf '[ok] espejo GitLab -> GitHub actualizado\n'

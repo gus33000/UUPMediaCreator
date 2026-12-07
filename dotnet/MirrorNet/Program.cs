@@ -76,10 +76,10 @@ string? GetArg(string name)
     return null;
 }
 
-static string RunGit(bool capture, bool allowFailure, params string[] args)
+string RunGit(bool capture, bool allowFailure, params string[] args2)
 {
     var psi = new ProcessStartInfo("git") { UseShellExecute = false };
-    foreach (string a in args) psi.ArgumentList.Add(a);
+    foreach (string a in args2) psi.ArgumentList.Add(a);
     if (capture) psi.RedirectStandardOutput = true;
     if (capture || allowFailure) psi.RedirectStandardError = true;
     using var p = Process.Start(psi) ?? throw new InvalidOperationException("No se pudo iniciar git");
@@ -87,6 +87,6 @@ static string RunGit(bool capture, bool allowFailure, params string[] args)
     string stderr = (capture || allowFailure) ? p.StandardError.ReadToEnd() : string.Empty;
     p.WaitForExit();
     if (p.ExitCode != 0 && !allowFailure)
-        throw new InvalidOperationException($"git {string.Join(' ', args)} fallo ({p.ExitCode}): {stderr}");
+        throw new InvalidOperationException($"git {string.Join(' ', args2)} fallo ({p.ExitCode}): {stderr}");
     return capture ? stdout : string.Empty;
 }

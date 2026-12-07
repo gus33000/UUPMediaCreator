@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ESPEJO ESTANDAR
-# GitHub Actions -> GitLab: empuja ramas y etiquetas a GitLab.
+# GitHub -> GitLab: empuja ramas y etiquetas a GitLab.
 set -euo pipefail
 
 : "${GITLAB_TOKEN:?Define GITLAB_TOKEN (secreto en GitHub)}"
