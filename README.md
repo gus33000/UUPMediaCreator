@@ -245,3 +245,20 @@ $env:GH_TOKEN = "tu-token-de-github"
 ```
 
 Los repositorios de destino ya vienen configurados en `mirror.json`; también puedes indicarlos con `--repo=owner/name.git`.
+
+<!-- PLATAFORMAS:INICIO -->
+## Plataformas: Windows · Android (APK) · Termux y espejo GitHub <-> GitLab
+
+| Plataforma | Versión en este repo | Uso |
+|---|---|---|
+| Linux | Programa principal del repo (`package_release.sh`) | Ejecuta el programa como indica el README principal |
+| Windows | `windows/uupmediacreator-lin.cmd` / `windows/uupmediacreator-lin.ps1`, o el proyecto .NET: `src/Applications/Playground/Playground.csproj`, `src/Applications/UUPDownload/UUPDownload.csproj` | `powershell -ExecutionPolicy Bypass -File windows\uupmediacreator-lin.ps1 --list` · `windows\uupmediacreator-lin.cmd` |
+| Android (APK) | `android/uupmediacreator-lin.apk` (WebView + puente a Termux) | Instala el APK y pulsa «Ejecutar en Termux» (requiere Termux de F-Droid) |
+| Termux | `termux/uupmediacreator-lin.sh` | `bash termux/uupmediacreator-lin.sh --install` · `bash termux/uupmediacreator-lin.sh --list` · `bash termux/uupmediacreator-lin.sh --run 1` |
+
+- **Espejo bidireccional automático:** GitHub: https://github.com/BENDER35/UUPMediaCreator-lin · GitLab: https://gitlab.com/BENDER_5000/UUPMediaCreator-lin
+- GitLab → GitHub: *push mirror* nativo de GitLab (Settings → Repository → Mirroring) + respaldo `mirror-pull-gitlab.yml`.
+- GitHub → GitLab: workflow `mirror-to-gitlab.yml` + `scripts/mirror.sh --to gitlab` (sin `--force`; si diverge, avisa).
+- Verificar sin escribir: `bash scripts/mirror.sh --to gitlab --verify` y `bash scripts/mirror.sh --to github --verify`.
+- Detalle completo y comandos de compilación: [`PLATAFORMAS.md`](PLATAFORMAS.md).
+<!-- PLATAFORMAS:FIN -->
