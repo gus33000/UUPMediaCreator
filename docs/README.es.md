@@ -1,5 +1,7 @@
 # UUPMediaCreator-lin
 
+![Logo](logo.svg)
+
 Proyecto **UUPMediaCreator-lin**, disponible para Linux, Windows, Android (APK) y Termux.
 
 - Código: https://github.com/BENDER35/UUPMediaCreator-lin
